@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StarLight</title>
+    <title>StarLight✨</title>
     <style>
         * {
             margin: 0;
@@ -12,158 +12,246 @@
         }
 
         body {
-            background: radial-gradient(circle at top left, #1a1a2e, #0f0f1a 90%);
-            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #111;
+            font-family: Arial, sans-serif;
             padding: 40px 20px;
             min-height: 100vh;
+            color: #eee;
         }
 
         /* Шапка */
         .header {
             text-align: center;
-            margin-bottom: 60px;
+            margin-bottom: 50px;
         }
 
         .logo {
-            font-size: 72px;
-            font-weight: bold;
-            background: linear-gradient(135deg, #ffd700, #ffaa00);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
-            margin-bottom: 10px;
-        }
-
-        .subtitle {
-            font-size: 20px;
-            color: #888;
-            letter-spacing: 2px;
-        }
-
-        hr {
-            width: 150px;
-            height: 2px;
-            background: #333;
-            border: none;
-            margin: 20px auto;
-        }
-
-        /* Сетка проектов */
-        .projects-grid {
-            max-width: 1300px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 30px;
-            padding: 20px;
-        }
-
-        /* Карточка проекта */
-        .project-card {
-            background: rgba(20, 20, 35, 0.8);
-            backdrop-filter: blur(5px);
-            border-radius: 20px;
-            border: 1px solid rgba(255, 215, 0, 0.2);
-            overflow: hidden;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            cursor: pointer;
-        }
-
-        .project-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-            border-color: rgba(255, 215, 0, 0.5);
-        }
-
-        /* Иконка/картинка проекта */
-        .project-icon {
-            height: 180px;
-            background: linear-gradient(135deg, #2a2a3a, #1a1a2a);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 64px;
-            position: relative;
-        }
-
-        .badge {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            background: #ff4444;
-            color: white;
-            font-size: 12px;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-weight: bold;
-        }
-
-        .badge.new {
-            background: #ffaa00;
-            color: #1a1a2e;
-        }
-
-        /* Информация */
-        .project-info {
-            padding: 20px;
-        }
-
-        .project-title {
-            font-size: 24px;
+            font-size: 56px;
             font-weight: bold;
             color: #ffd700;
             margin-bottom: 8px;
         }
 
-        .project-meta {
-            font-size: 13px;
-            color: #666;
-            margin-bottom: 12px;
-        }
-
-        .project-desc {
-            font-size: 14px;
-            color: #aaa;
-            line-height: 1.4;
+        .subtitle {
+            font-size: 18px;
+            color: #888;
             margin-bottom: 16px;
         }
 
-        /* Кнопка скачивания */
-        .download-btn {
+        hr {
+            width: 120px;
+            height: 2px;
+            background: #333;
+            border: none;
+            margin: 16px auto;
+        }
+
+        /* Сетка проектов */
+        .projects {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        /* Карточка */
+        .card {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 14px;
+            overflow: hidden;
+            transition: border-color 0.25s, transform 0.25s;
+
+            /* анимация появления */
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        .card:hover {
+            border-color: #ffd700;
+            transform: translateY(-4px);
+        }
+
+        /* Иконка */
+        .card-icon {
+            height: 140px;
+            background: #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #e74c3c;
+            color: #fff;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        .badge.new {
+            background: #ffaa00;
+            color: #111;
+        }
+
+        /* Текст */
+        .card-info {
+            padding: 16px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 4px;
+        }
+
+        .card-meta {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: #aaa;
+            line-height: 1.4;
+            margin-bottom: 14px;
+        }
+
+        /* Кнопка */
+        .btn {
             display: inline-block;
-            background: transparent;
             border: 1px solid #ffd700;
             color: #ffd700;
-            padding: 8px 20px;
-            border-radius: 30px;
+            padding: 6px 16px;
+            border-radius: 20px;
             text-decoration: none;
-            font-size: 14px;
-            transition: 0.3s;
+            font-size: 13px;
+            transition: background 0.25s, color 0.25s;
         }
 
-        .download-btn:hover {
+        .btn:hover {
             background: #ffd700;
-            color: #1a1a2e;
+            color: #111;
         }
 
-        /* Нижняя панель */
-        .footer-links {
+        /* Анимация появления */
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Задержки для карточек при загрузке */
+        .card:nth-child(1) { animation-delay: 0.05s; }
+        .card:nth-child(2) { animation-delay: 0.10s; }
+        .card:nth-child(3) { animation-delay: 0.15s; }
+        .card:nth-child(4) { animation-delay: 0.20s; }
+        .card:nth-child(5) { animation-delay: 0.25s; }
+        .card:nth-child(6) { animation-delay: 0.30s; }
+        .card:nth-child(7) { animation-delay: 0.35s; }
+        .card:nth-child(8) { animation-delay: 0.40s; }
+
+        /* Команда */
+        .team-title {
             text-align: center;
-            margin-top: 60px;
-            padding-top: 30px;
-            border-top: 1px solid #222;
+            font-size: 28px;
+            color: #ffd700;
+            margin-top: 70px;
+            margin-bottom: 30px;
         }
 
-        .footer-links a {
+        .team {
+            max-width: 800px;
+            margin: 0 auto 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .team-card {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        .team-card:nth-child(1) { animation-delay: 0.1s; }
+        .team-card:nth-child(2) { animation-delay: 0.2s; }
+
+        .team-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #2a2a2a;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .team-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 4px;
+        }
+
+        .team-role {
+            font-size: 13px;
             color: #888;
-            text-decoration: none;
-            margin: 0 15px;
-            font-size: 14px;
-            transition: 0.3s;
         }
 
-        .footer-links a:hover {
+        /* Соцсети */
+        .socials-title {
+            text-align: center;
+            font-size: 22px;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .social-btn {
+            width: 52px;
+            height: 52px;
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: border-color 0.25s, transform 0.25s;
+            font-size: 22px;
+            color: #aaa;
+        }
+
+        .social-btn:hover {
+            border-color: #ffd700;
+            transform: translateY(-3px);
             color: #ffd700;
         }
 
@@ -174,136 +262,170 @@
             margin-top: 30px;
         }
 
-        @media (max-width: 700px) {
-            .projects-grid {
+        /* Мобилка */
+        @media (max-width: 600px) {
+            .projects {
+                grid-template-columns: 1fr;
+            }
+            .team {
                 grid-template-columns: 1fr;
             }
             .logo {
-                font-size: 48px;
+                font-size: 42px;
             }
+        }
+
+        /* Появление при прокрутке */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
     </style>
 </head>
 <body>
+
     <div class="header">
         <div class="logo">StarLight💫</div>
-        <div class="subtitle">Вокруг звёзды и сны..</div>
+        <div class="subtitle">Мы — игровой лейбл StarLight. Делаем игры и программы.✨</div>
         <hr>
     </div>
 
-    <div class="projects-grid">
+    <div class="projects">
 
-        <!-- Vortex-Strike: Remaster (новый основной) -->
-        <div class="project-card">
-            <div class="project-icon">
-                🔫🌐<span class="badge new">NEW (📍)</span>
+        <div class="card">
+            <div class="card-icon">
+                🔫🌐<span class="badge new">NEW</span>
             </div>
-            <div class="project-info">
-                <div class="project-title">Vortex-Strike: Remaster</div>
-                <div class="project-meta">Win/Android • 202/236 МБ</div>
-                <div class="project-desc">Основной мультиплеерный шутер StarLight</div>
-                <a href="https://mryarost.github.io/StarLight/vortex_download" class="download-btn" target="_blank">Скачать на офф. сайте</a>
+            <div class="card-info">
+                <div class="card-title">Vortex-Strike: Remaster</div>
+                <div class="card-meta">Win/Android • 202/236 МБ</div>
+                <div class="card-desc">Основной мультиплеерный шутер StarLight</div>
+                <a href="https://mryarost.github.io/StarLight/vortex_download" class="btn" target="_blank">Скачать</a>
             </div>
         </div>
 
-        <!-- S-PAXEL (новый) -->
-        <div class="project-card">
-            <div class="project-icon">
+        <div class="card">
+            <div class="card-icon">
                 💻<span class="badge new">NEW</span>
             </div>
-            <div class="project-info">
-                <div class="project-title">S-PAXEL</div>
-                <div class="project-meta">Вес ~6 МБ</div>
-                <div class="project-desc">Своя ОС с нуля</div>
-                <a href="https://drive.google.com/file/d/15lmZaMKXtvjxBeOG0y8BBUb4Cky5d6Rj/view" class="download-btn" target="_blank">Скачать с гугл.диска</a>
-            </div>
-        </div>
-        
-        <div class="project-card">
-            <div class="project-icon">
-                ⚔️
-            </div>
-            <div class="project-info">
-                <div class="project-title">Сервер KacPlysMine</div>
-                <div class="project-meta">Майнкрафт проект</div>
-                <div class="project-desc">Честное ПВП, донат за класы</div>
-                <a href="https://mryarost.github.io/StarLight/KacPlysMine.html" class="download-btn" target="_blank">Перейти</a>
-            </div>
-        </div>
-        <!-- Key or Die? -->
-        <div class="project-card">
-            <div class="project-icon">
-                🗝️💀
-            </div>
-            <div class="project-info">
-                <div class="project-title">Key or Die?</div>
-                <div class="project-meta">Win/Android • 121/136 МБ</div>
-                <div class="project-desc">Психологический 2D хоррор</div>
-                <a href="https://easycode-lab.ru/projects/easycode90357194" class="download-btn" target="_blank">Скачать на EasyCode Lab</a>
+            <div class="card-info">
+                <div class="card-title">S-PAXEL</div>
+                <div class="card-meta">Вес ~6 МБ</div>
+                <div class="card-desc">Своя ОС с нуля</div>
+                <a href="https://drive.google.com/file/d/15lmZaMKXtvjxBeOG0y8BBUb4Cky5d6Rj/view" class="btn" target="_blank">Скачать</a>
             </div>
         </div>
 
-        <!-- 7 Ночей В Школе -->
-        <div class="project-card">
-            <div class="project-icon">
-                🏫
-            </div>
-            <div class="project-info">
-                <div class="project-title">7 Ночей В Школе</div>
-                <div class="project-meta">Win/Android • 137/186 МБ</div>
-                <div class="project-desc">Хоррор-выживание, ночной охранник</div>
-                <a href="https://mryarost.itch.io/seven-night-in-school" class="download-btn" target="_blank">Скачать</a>
+        <div class="card">
+            <div class="card-icon">⚔️</div>
+            <div class="card-info">
+                <div class="card-title">Сервер KacPlysMine</div>
+                <div class="card-meta">Майнкрафт проект</div>
+                <div class="card-desc">Честное ПВП, донат за классы</div>
+                <a href="https://mryarost.github.io/StarLight/KacPlysMine.html" class="btn" target="_blank">Перейти</a>
             </div>
         </div>
 
-        <!-- Car City 3D -->
-        <div class="project-card">
-            <div class="project-icon">
-                🚗
-            </div>
-            <div class="project-info">
-                <div class="project-title">Car City 3D</div>
-                <div class="project-meta">Windows • 124 МБ</div>
-                <div class="project-desc">Аркадная езда по городу</div>
-                <a href="https://github.com/MrYarost/StarLight_Games/releases/download/1.0.0.0A/1.0.0.0A.rar" class="download-btn" target="_blank">Скачать</a>
+        <div class="card">
+            <div class="card-icon">🗝️💀</div>
+            <div class="card-info">
+                <div class="card-title">Key or Die?</div>
+                <div class="card-meta">Win/Android • 121/136 МБ</div>
+                <div class="card-desc">Психологический 2D хоррор</div>
+                <a href="https://easycode-lab.ru/projects/easycode90357194" class="btn" target="_blank">Скачать</a>
             </div>
         </div>
 
-        <!-- Nexus Браузер -->
-        <div class="project-card">
-            <div class="project-icon">
-                🌐
-            </div>
-            <div class="project-info">
-                <div class="project-title">Nexus Браузер</div>
-                <div class="project-meta">Windows • ~120 МБ</div>
-                <div class="project-desc">Лёгкий, быстрый, на Python</div>
-                <a href="https://mryarost.github.io/nexus-brauser/" class="download-btn" target="_blank">Скачать</a>
+        <div class="card">
+            <div class="card-icon">🏫</div>
+            <div class="card-info">
+                <div class="card-title">7 Ночей В Школе</div>
+                <div class="card-meta">Win/Android • 137/186 МБ</div>
+                <div class="card-desc">Хоррор-выживание, ночной охранник</div>
+                <a href="https://mryarost.itch.io/seven-night-in-school" class="btn" target="_blank">Скачать</a>
             </div>
         </div>
 
-        <!-- Maze Go! (самый старый — теперь последний) -->
-        <div class="project-card">
-            <div class="project-icon">
-                🧩
+        <div class="card">
+            <div class="card-icon">🚗</div>
+            <div class="card-info">
+                <div class="card-title">Car City 3D</div>
+                <div class="card-meta">Windows • 124 МБ</div>
+                <div class="card-desc">Аркадная езда по городу</div>
+                <a href="https://github.com/MrYarost/StarLight_Games/releases/download/1.0.0.0A/1.0.0.0A.rar" class="btn" target="_blank">Скачать</a>
             </div>
-            <div class="project-info">
-                <div class="project-title">Maze Go!</div>
-                <div class="project-meta">Android • 18 МБ</div>
-                <div class="project-desc">Лабиринты на андроид</div>
-                <a href="https://mryarost.itch.io/maze-go" class="download-btn" target="_blank">Скачать</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🌐</div>
+            <div class="card-info">
+                <div class="card-title">Nexus Браузер</div>
+                <div class="card-meta">Windows • ~120 МБ</div>
+                <div class="card-desc">Лёгкий, быстрый, на Python</div>
+                <a href="https://mryarost.github.io/nexus-brauser/" class="btn" target="_blank">Скачать</a>
             </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🧩</div>
+            <div class="card-info">
+                <div class="card-title">Maze Go!</div>
+                <div class="card-meta">Android • 18 МБ</div>
+                <div class="card-desc">Лабиринты на андроид</div>
+                <a href="https://mryarost.itch.io/maze-go" class="btn" target="_blank">Скачать</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Команда -->
+    <h2 class="team-title reveal">Команда</h2>
+    <div class="team">
+        <div class="team-card reveal">
+            <div class="team-avatar">👤</div>
+            <div class="team-name">Имя</div>
+            <div class="team-role">Роль</div>
+        </div>
+        <div class="team-card reveal">
+            <div class="team-avatar">👤</div>
+            <div class="team-name">Имя</div>
+            <div class="team-role">Роль</div>
         </div>
     </div>
 
-    <div class="footer-links">
-        <a href="https://mryarost.github.io/StarLight/download">Все версии (старая страница)</a>
-        <a href="https://t.me/MrYarost_bot">Связь с разработчиком</a>
-        <a href="https://easycode-lab.ru/p/MrYarost">Мы на EasyCode Lab</a>
-        <a href="https://t.me/StarLight_Game_off">наш Telegram</a>
+    <!-- Соцсети -->
+    <div class="socials-title reveal">Связь</div>
+    <div class="socials reveal">
+        <a href="https://t.me/MrYarost_bot" class="social-btn" target="_blank" title="Telegram">✈️</a>
+        <a href="https://mryarost.github.io/StarLight/download" class="social-btn" target="_blank" title="Старая страница">📦</a>
+        <a href="https://easycode-lab.ru/p/MrYarost" class="social-btn" target="_blank" title="EasyCode Lab">💻</a>
+        <a href="https://t.me/StarLight_Game_off" class="social-btn" target="_blank" title="Telegram канал">📢</a>
     </div>
-    <div class="copyright">
-        2026 StarLight.💫
-    </div>
+
+    <div class="copyright">2026 StarLight</div>
+
+    <script>
+        // Появление блоков при прокрутке
+        const reveals = document.querySelectorAll('.reveal');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+
+        reveals.forEach(el => observer.observe(el));
+    </script>
+
 </body>
 </html>
